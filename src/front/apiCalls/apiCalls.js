@@ -1,5 +1,5 @@
-baseUrl =
-  "https://bug-free-space-xylophone-j9vp95r4754fq9x-3001.app.github.dev/api/";
+const baseUrl =
+  "https://bug-free-space-xylophone-j9vp95r4754fq9x-3001.app.github.dev/api";
 
 export async function RegisterUser(email, password) {
   try {
@@ -10,12 +10,13 @@ export async function RegisterUser(email, password) {
       },
       body: JSON.stringify({ email, password }),
     });
+    const data = await response.json();
     if (!response.ok) {
-      throw new Error("Network response was not ok");
+      throw new Error(data.message || data.msg || "Network response was not ok");
     }
-    return await response.json();
+    return data;
   } catch (error) {
-    console.error("There was a problem with the fetch operation:", error);
+    throw new Error(error.message);
   }
 }
 
@@ -26,26 +27,22 @@ export async function LoginUser(email, password) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
     });
-    if (!response.ok) {
-      throw new Error("Network response was not ok");
-    }
-    if (response.status === 401) {
-      throw "Invalid credentials";
-    } else if (response.status === 400) {
-      throw "Invalid email or password format";
-    }
 
     const data = await response.json();
-    token = data.access_token;
-    localStorage.setItem("jwt-token", token);
+    if (!response.ok) {
+      throw new Error(data.message || data.msg || "Network response was not ok");
+    }
+
+    const token = data.access_token;
+    localStorage.setItem("authToken", token);
     return token;
   } catch (error) {
-    console.error("There was a problem with the fetch operation:", error);
+    throw new Error(error.message);
   }
 }
 
 export async function AccessPrivate() {
-  const token = localStorage.getItem("jwt-token");
+  const token = localStorage.getItem("authToken");
 
   try {
     const response = await fetch(`${baseUrl}/protected`, {
@@ -56,13 +53,14 @@ export async function AccessPrivate() {
       },
     });
 
+    const data = await response.json();
     if (!response.ok) {
-      throw Error("There was a problem in the login request");
-    } 
+      throw new Error(data.message || data.msg || "Network response was not ok");
+    }
 
-    return await response.json();
+    return token;
     
   } catch (error) {
-    console.error("There was a problem with the fetch operation:", error);
+    throw new Error(error.message);
   }
 }
