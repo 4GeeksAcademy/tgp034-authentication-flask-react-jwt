@@ -18,7 +18,6 @@ export const LoginForm = () => {
                 setError("Login failed: No data returned");
             } else {
                 console.log("Login successful");
-                localStorage.setItem("authToken", token);
                 navigate('/private');
             }
         } catch (error) {

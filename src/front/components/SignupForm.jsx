@@ -45,7 +45,7 @@ export const SignupForm = () => {
           id="email"
           placeholder="Enter email"
           required
-          onInvalid={e => e.target.setCustomValidity("El email debe tener al menos 3 caracteres (letras o números) antes de la @, al menos 5 letras después de la @ y antes del punto, y al menos 2 letras después del punto. No se permiten caracteres especiales.")}
+          onInvalid={e => e.target.setCustomValidity("Email must have at least 3 characters before the @, 5 letters before the dot, and 2 letters after the dot. No special characters are allowed.")}
           onInput={e => e.target.setCustomValidity("")}
           />
       </div>
@@ -58,7 +58,7 @@ export const SignupForm = () => {
           id="password"
           placeholder="Password"
           required
-          onInvalid={e => e.target.setCustomValidity("La contraseña debe tener entre 4 y 12 caracteres.")}
+          onInvalid={e => e.target.setCustomValidity("Password must be between 4 and 12 characters.")}
           onInput={e => e.target.setCustomValidity("")}
         />
       </div>

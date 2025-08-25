@@ -1,5 +1,4 @@
-const baseUrl =
-  "https://bug-free-space-xylophone-j9vp95r4754fq9x-3001.app.github.dev/api";
+const baseUrl = import.meta.env.VITE_BACKEND_URL;
 
 export async function RegisterUser(email, password) {
   try {
